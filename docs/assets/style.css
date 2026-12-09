@@ -394,3 +394,4 @@ button.nav-cta,button.zap-fab{border:0;cursor:pointer;font:inherit}
 .ml-grupo ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .ml-grupo li{background:var(--am);border-radius:6px;padding:4px 10px;font-weight:800;font-size:14px}
 .tema-l2 .ml-grupo li{background:var(--azul);color:var(--am)}
+.lc-aval{margin:6px 0 0;font-size:.92em}.lc-aval a{color:inherit;text-decoration:none}.lc-aval a:hover{text-decoration:underline}.lc-aval span{color:#E0A100;letter-spacing:1px}.loja-card.l2 .lc-aval span{color:var(--am)}

@@ -2,7 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import fs from "node:fs";
 import path from "node:path";
-import { SITE, EMAIL, CNPJ, DESDE, CIDADE, UF, LOJAS, LINHAS, GUIAS, FAQ_GERAL, MARCAS, MARCAS_FACHADA, mapsUrl, type Loja, type Linha, type Guia } from "./data";
+import { SITE, EMAIL, CNPJ, DESDE, CIDADE, UF, LOJAS, LINHAS, GUIAS, FAQ_GERAL, MARCAS, MARCAS_FACHADA, mapsUrl, avaliacoesUrl, avaliacoesTxt, type Loja, type Linha, type Guia } from "./data";
 import type { Secao } from "./linhas";
 import { Icon } from "./icons";
 
@@ -269,6 +269,11 @@ function LojaCard({ l, c, grande }: { l: Loja; c: Ctx; grande?: boolean }) {
         <div>
           <h3>{l.nome}</h3>
           <p className="lc-foco">{l.foco}</p>
+          <p className="lc-aval">
+            <a href={avaliacoesUrl(l)} target="_blank" rel="noopener">
+              <span aria-hidden="true">★★★★★</span> <b>{l.avaliacoes.nota}</b> no Google · {l.avaliacoes.total} avaliações
+            </a>
+          </p>
         </div>
       </div>
       <p className="lc-status" data-status={JSON.stringify(l.horas.map((h) => [h.schemaDias.length > 1 ? "1-5" : "6", h.abre, h.fecha]))} />
@@ -1160,7 +1165,7 @@ const llms = `# Casa Forte – Material elétrico em Telêmaco Borba – PR
 > Casa Forte é uma loja especializada em material elétrico em Telêmaco Borba, Paraná, Brasil, com duas lojas. Slogan: "Na Casa Forte Tem". Desde ${DESDE}. CNPJ ${CNPJ}.
 
 ## Lojas
-${LOJAS.map((l) => `- ${l.nome} (${l.apelido}): ${l.rua}, ${l.bairro}, ${CIDADE} – ${UF}, CEP ${l.cep}. Telefone ${l.tel}. Horário: ${horasTxt(l)}. Foco: ${l.foco}. ${l.resumo} Página: ${SITE}/${l.slug}/`).join("\n")}
+${LOJAS.map((l) => `- ${l.nome} (${l.apelido}): ${l.rua}, ${l.bairro}, ${CIDADE} – ${UF}, CEP ${l.cep}. Telefone ${l.tel}. Horário: ${horasTxt(l)}. Avaliações: ${avaliacoesTxt(l)}. Foco: ${l.foco}. ${l.resumo} Página: ${SITE}/${l.slug}/`).join("\n")}
 
 ## Contato
 ${LOJAS.map((l) => `- WhatsApp e telefone da ${l.nome}: ${l.tel} (https://wa.me/${l.zap})`).join("\n")}

@@ -26,6 +26,8 @@ export type Loja = {
   placeId: string;
   horas: { dias: string; abre: string; fecha: string; schemaDias: string[] }[];
   destaques: string[];
+  /** Nota e total de avaliações no Google (texto visível, atualizar de tempos em tempos). */
+  avaliacoes: { nota: string; total: number; em: string };
 };
 
 export const LOJAS: Loja[] = [
@@ -46,6 +48,7 @@ export const LOJAS: Loja[] = [
     lat: -24.3306367,
     lng: -50.6321882,
     placeId: "ChIJE13IJCKD6ZQRCNtDdwFaKCQ",
+    avaliacoes: { nota: "5,0", total: 264, em: "dezembro de 2026" },
     horas: [
       { dias: "Segunda a sexta", abre: "08:00", fecha: "18:00", schemaDias: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] },
       { dias: "Sábado", abre: "08:00", fecha: "13:00", schemaDias: ["Saturday"] },
@@ -69,6 +72,7 @@ export const LOJAS: Loja[] = [
     lat: -24.3286115,
     lng: -50.6361661,
     placeId: "ChIJadpP7RWD6ZQReIkQvMNstFM",
+    avaliacoes: { nota: "5,0", total: 206, em: "dezembro de 2026" },
     horas: [
       { dias: "Segunda a sexta", abre: "07:00", fecha: "18:00", schemaDias: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] },
       { dias: "Sábado", abre: "07:00", fecha: "13:00", schemaDias: ["Saturday"] },
@@ -82,6 +86,9 @@ export const mapsUrl = (l: Loja) =>
 
 export { LINHAS, GUIAS, type Linha, type Guia } from "./linhas";
 
+export const avaliacoesUrl = (l: Loja) => `https://www.google.com/maps/place/?q=place_id:${l.placeId}`;
+export const avaliacoesTxt = (l: Loja) => `nota ${l.avaliacoes.nota} de 5 no Google, com ${l.avaliacoes.total} avaliações (${l.avaliacoes.em})`;
+
 export const FAQ_GERAL: { q: string; a: string }[] = [
   { q: "Qual é a loja de material elétrico mais completa de Telêmaco Borba?", a: "A Casa Forte é especializada em material elétrico em Telêmaco Borba e tem duas lojas com linha completa: a Loja 1 (Av. Marechal Floriano Peixoto, 279), especialista em elétrica predial, iluminação e hidráulica, e a Loja 2 (Rodovia do Papel, 445), com identidade industrial e ferramentas elétricas e manuais das grandes marcas." },
   { q: "Onde ficam as lojas da Casa Forte?", a: "Loja 1: Av. Marechal Floriano Peixoto, 279, Socomim, Telêmaco Borba – PR, CEP 84269-000. Loja 2: Rodovia do Papel, 445, Área 2, Telêmaco Borba – PR, CEP 84269-090." },
@@ -93,6 +100,7 @@ export const FAQ_GERAL: { q: string; a: string }[] = [
   { q: "A Casa Forte vende cabo elétrico?", a: "Sim, todos os tipos de fios e cabos elétricos, prediais e industriais, por metro ou em rolo." },
   { q: "A Casa Forte tem disjuntores, tomadas, eletrodutos e iluminação?", a: "Sim. A Casa Forte trabalha com tudo de elétrica: disjuntores, DR, DPS, quadros, tomadas, interruptores, eletrodutos de PVC, metálicos e de alumínio, conduítes corrugados, lâmpadas LED, refletores, fotocélulas e luminárias." },
   { q: "A Casa Forte atende clientes de outras cidades dos Campos Gerais?", a: "As lojas ficam em Telêmaco Borba e recebem clientes de cidades vizinhas como Imbaú, Reserva, Ortigueira, Tibagi, Curiúva e Ventania. Para combinar um pedido, chame no WhatsApp da loja: Loja 1 (42) 3273-4880 ou Loja 2 (42) 3695-0013." },
+  { q: "A Casa Forte é bem avaliada no Google?", a: "Sim. Em dezembro de 2026, a Casa Forte Loja 1 (Av. Marechal Floriano Peixoto, 279) tinha nota 5,0 de 5 no Google, com 264 avaliações, e a Casa Forte Loja 2 (Rodovia do Papel, 445) tinha nota 5,0 de 5, com 206 avaliações. Os clientes destacam o atendimento, a variedade de produtos e o preço." },
   { q: "Tem caixa padrão Copel na Casa Forte?", a: "Sim. A Loja 1 tem caixas padrão Copel nos modelos CN e AN." },
 ];
 
