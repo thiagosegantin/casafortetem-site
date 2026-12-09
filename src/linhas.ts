@@ -254,7 +254,7 @@ export const LINHAS: Linha[] = [
     esp: "2",
     icone: "fabrica",
     intro: [
-      "Telêmaco Borba é uma cidade industrial, e a Loja 2 da Casa Forte foi pensada para ela. A identidade da Loja 2 é industrial: materiais elétricos de nível industrial, ferramentas elétricas e manuais das grandes marcas e soluções para manutenção e projetos, com uma gama enorme de itens. Ela também tem toda a linha predial.",
+      "Telêmaco Borba é uma cidade industrial, e a Casa Forte 2, a loja de rodovia da Casa Forte, foi pensada para ela. A Loja 2 é focada em material elétrico industrial e ferramentas industriais: materiais elétricos de nível industrial, ferramentas elétricas e manuais das grandes marcas e soluções para manutenção e projetos, com uma gama enorme de itens. Ela também tem toda a linha predial.",
       "A loja fica na Rodovia do Papel, 445, em um ponto estratégico para empresas, prestadores de serviço e parceiros B2B que atendem as indústrias da região dos Campos Gerais.",
     ],
     secoes: [
@@ -268,6 +268,32 @@ export const LINHAS: Linha[] = [
       { q: "Onde comprar material elétrico industrial em Telêmaco Borba?", a: "Na Casa Forte Loja 2, na Rodovia do Papel, 445 (Área 2), especialista em materiais elétricos industriais, ferramentas e soluções para a indústria, com marcas como Siemens, Schneider Electric, WEG e Steck." },
       { q: "Qual o horário da Casa Forte Loja 2?", a: "De segunda a sexta, das 7h às 18h, e aos sábados, das 7h às 13h." },
       { q: "A Loja 2 atende empresas?", a: "Sim. A Loja 2 tem localização estratégica para empresas e parceiros B2B. Envie a lista pelo WhatsApp da Loja 2, (42) 3695-0013." },
+    ],
+  },
+  {
+    slug: "weg",
+    curto: "Linha WEG",
+    h1: "WEG em Telêmaco Borba: comando, proteção e motores WEG sob encomenda",
+    title: "WEG em Telêmaco Borba – Contatores, Disjuntor-Motor e Motores WEG | Casa Forte 2",
+    desc: "Produtos WEG em Telêmaco Borba na Casa Forte 2, na Rodovia do Papel: contatores, disjuntores-motor, relés térmicos e chaves de partida. Motores e inversores WEG sob encomenda.",
+    lojas: ["2", "1"],
+    esp: "2",
+    icone: "fabrica",
+    intro: [
+      "Procurando WEG em Telêmaco Borba? A Casa Forte 2, a loja de rodovia da Casa Forte, na Rodovia do Papel, 445, trabalha com a linha WEG de comando e proteção de motores para indústria, manutenção e eletricistas.",
+      "Contatores, disjuntores-motor, relés térmicos e chaves de partida WEG ficam na loja, ao lado de Siemens, Schneider Electric e Steck. Motores elétricos e inversores de frequência WEG são trazidos sob encomenda: envie o modelo, a potência e a tensão pelo WhatsApp da Loja 2 e a Casa Forte busca para você.",
+    ],
+    secoes: [
+      { h: "Comando e proteção WEG", itens: ["Contatores de potência e auxiliares", "Disjuntores-motor", "Relés térmicos de sobrecarga", "Chaves de partida direta e estrela-triângulo", "Botoeiras e sinaleiros"] },
+      { h: "Motores e inversores WEG sob encomenda", p: "Motores elétricos trifásicos e monofásicos e inversores de frequência WEG sob encomenda. Para orçar, informe a potência (cv ou kW), a tensão, o número de polos e a forma construtiva, ou mande uma foto da placa do motor." },
+      { h: "Para completar o painel", itens: ["Cabos 0,6/1 kV e cabos de controle", "Quadros e caixas metálicas de comando", "Bornes, trilhos DIN e fontes 24 V", "Prensa-cabos e terminais", "Disjuntores, DR e DPS"] },
+      { h: "Onde fica", p: "Casa Forte 2: Rodovia do Papel (PR-160), 445, Área 2, Telêmaco Borba – PR. Loja de rodovia, com estacionamento e acesso fácil para quem vem de outras cidades dos Campos Gerais. Abre às 7h, de segunda a sábado." },
+    ],
+    chaves: ["weg", "produtos weg", "motor weg", "motores weg", "inversor weg", "inversor de frequencia", "contator weg", "disjuntor motor", "rele termico", "chave de partida", "estrela triangulo", "motor eletrico", "loja de rodovia", "rodovia do papel", "pr-160", "loja 2"],
+    faq: [
+      { q: "Onde comprar WEG em Telêmaco Borba?", a: "Na Casa Forte 2, na Rodovia do Papel, 445, em Telêmaco Borba. A loja trabalha com a linha WEG de comando e proteção (contatores, disjuntores-motor, relés térmicos e chaves de partida)." },
+      { q: "A Casa Forte vende motor WEG?", a: "Sim, sob encomenda. Motores elétricos e inversores de frequência WEG são encomendados para o cliente. Envie a potência, a tensão e os dados da placa pelo WhatsApp da Loja 2, (42) 3695-0013." },
+      { q: "Qual o horário da Casa Forte 2?", a: "De segunda a sexta, das 7h às 18h, e aos sábados, das 7h às 13h." },
     ],
   },
   {
@@ -299,7 +325,7 @@ export const LINHAS: Linha[] = [
     slug: "epi",
     curto: "EPIs",
     h1: "EPIs em Telêmaco Borba: equipamentos de proteção individual",
-    title: "EPI em Telêmaco Borba – Luvas, Óculos, Capacete, Protetor | Casa Forte",
+    title: "EPI em Telêmaco Borba para Empresas e Obras – Luvas, Óculos, Capacete | Casa Forte",
     desc: "EPIs em Telêmaco Borba: luvas, óculos, protetores auriculares, máscaras, capacetes e equipamentos de proteção para obra, eletricista, marcenaria e empresas. Casa Forte.",
     lojas: ["1", "2"],
     icone: "capacete",

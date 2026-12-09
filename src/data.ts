@@ -99,7 +99,7 @@ export const FAQ_GERAL: { q: string; a: string }[] = [
 // Marcas: as da fachada da Loja 2 + as mais conhecidas do mercado (o dono informou que trabalha com elas ou encomenda).
 export const MARCAS: { grupo: string; nomes: string[]; linhas: string[] }[] = [
   { grupo: "Fios e cabos", nomes: ["Sil", "Corfio"], linhas: ["cabos-eletricos", "material-eletrico", "padrao-copel", "eletrica-industrial"] },
-  { grupo: "Proteção, comando e automação", nomes: ["Siemens", "Schneider Electric", "WEG", "Steck", "Soprano", "Clamper", "Metaltex"], linhas: ["disjuntores-e-protecao", "paineis-de-automacao", "eletrica-industrial", "material-eletrico", "padrao-copel"] },
+  { grupo: "Proteção, comando e automação", nomes: ["Siemens", "Schneider Electric", "WEG", "Steck", "Soprano", "Clamper", "Metaltex"], linhas: ["weg", "disjuntores-e-protecao", "paineis-de-automacao", "eletrica-industrial", "material-eletrico", "padrao-copel"] },
   { grupo: "Tomadas, interruptores e plugues", nomes: ["Tramontina", "Margirius", "Pial Legrand", "Fame", "Soprano", "Steck"], linhas: ["tomadas-e-interruptores", "material-eletrico", "eletrica-industrial"] },
   { grupo: "Iluminação", nomes: ["Philips", "Ledvance (Osram)", "Taschibra", "Blumenau", "Elgin", "Intral", "Ourolux"], linhas: ["iluminacao-led", "material-eletrico", "marcenaria"] },
   { grupo: "Eletrodutos e infraestrutura", nomes: ["Tigre", "Krona", "Amanco Wavin", "Adtex", "Wetzel"], linhas: ["eletrodutos-e-conduletes", "padrao-copel", "eletrica-industrial"] },
