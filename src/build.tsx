@@ -33,6 +33,7 @@ function lojaSchema(l: Loja) {
     image: `${SITE}/assets/og.png`,
     logo: `${SITE}/apple-touch-icon.png`,
     telephone: l.telE164,
+    sameAs: [l.id === "1" ? "https://maps.google.com/?cid=2605431346776234760" : "https://maps.google.com/?cid=6031565388885559672", "https://www.instagram.com/casaforte.tb/"],
     email: EMAIL,
     address: { "@type": "PostalAddress", streetAddress: l.rua, addressLocality: CIDADE, addressRegion: UF, postalCode: l.cep, addressCountry: "BR" },
     geo: { "@type": "GeoCoordinates", latitude: l.lat, longitude: l.lng },
@@ -70,13 +71,13 @@ const orgSchema = {
   areaServed: ["Telêmaco Borba", "Imbaú", "Reserva", "Ortigueira", "Tibagi", "Curiúva", "Ventania", "Campos Gerais"].map((n) => ({ "@type": "Place", name: n })),
   knowsAbout: ["Material elétrico", "Fios e cabos elétricos", "Disjuntores, DR e DPS", "Tomadas e interruptores", "Eletrodutos e conduítes", "Iluminação LED", "Padrão Copel", "Painéis de automação", "Material elétrico industrial", "Ferramentas", "EPI", "Hidráulica", "Parafusos e fixação", "Marcenaria"],
   department: LOJAS.map((l) => ({ "@id": `${SITE}/${l.slug}/#loja` })),
-  sameAs: ["https://marceneiro.casafortetem.com.br/"],
+  sameAs: ["https://www.instagram.com/casaforte.tb/", "https://maps.google.com/?cid=2605431346776234760", "https://maps.google.com/?cid=6031565388885559672", "https://marceneiro.casafortetem.com.br/"],
 };
 const faqSchema = (f: { q: string; a: string }[]) => ({ "@type": "FAQPage", mainEntity: f.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) });
 const crumbs = (items: [string, string][]) => ({ "@type": "BreadcrumbList", itemListElement: items.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: SITE + u })) });
 
 // ---------- layout ----------
-function Page(props: { c: Ctx; title: string; desc: string; canon: string; schema: object[]; children: React.ReactNode; body?: string }) {
+function Page(props: { c: Ctx; title: string; desc: string; canon: string; schema: object[]; children: React.ReactNode; body?: string; noindex?: boolean }) {
   const { c } = props;
   const ld = { "@context": "https://schema.org", "@graph": props.schema };
   return (
@@ -87,7 +88,7 @@ function Page(props: { c: Ctx; title: string; desc: string; canon: string; schem
         <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
         <title>{props.title}</title>
         <meta name="description" content={props.desc} />
-        <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+        <meta name="robots" content={props.noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"} />
         <link rel="canonical" href={SITE + props.canon} />
         <meta name="theme-color" content={props.body === "tema-l2" ? "#0F2557" : "#FEC303"} />
         <meta name="geo.region" content="BR-PR" />
@@ -1119,10 +1120,34 @@ for (const x of LINHAS) {
 }
 {
   // 404 na raiz: GitHub Pages serve /404.html; links absolutos a partir da raiz
-  let html = "<!doctype html>" + renderToStaticMarkup(<Page c={{ depth: 0 }} title="Página não encontrada | Casa Forte" desc="Página não encontrada." canon="/" schema={[orgSchema]}><Pagina404 c={{ depth: 0 }} /></Page>);
+  let html = "<!doctype html>" + renderToStaticMarkup(<Page c={{ depth: 0 }} noindex title="Página não encontrada | Casa Forte" desc="Página não encontrada." canon="/" schema={[orgSchema]}><Pagina404 c={{ depth: 0 }} /></Page>);
   for (const [k, v] of Object.entries(logos)) html = html.split(k).join("/" + v);
   html = html.replace(/(href|src)="(?!https?:|#|mailto:|tel:|\/)([^"]*)"/g, '$1="/$2"');
   fs.writeFileSync(path.join(OUT, "404.html"), html);
+}
+
+// redirecionamentos das URLs antigas do Wix (ainda no índice do Google) para as páginas novas.
+// GitHub Pages não faz 301: cada URL antiga vira uma página com canonical + meta refresh imediato.
+const ANTIGAS: [string, string][] = [
+  ["elétrica", "/linhas/material-eletrico/"],
+  ["eletrica", "/linhas/material-eletrico/"],
+  ["iluminação", "/linhas/iluminacao-led/"],
+  ["iluminacao", "/linhas/iluminacao-led/"],
+  ["hidráulica", "/linhas/hidraulica/"],
+  ["hidraulica", "/linhas/hidraulica/"],
+  ["consultoria-luminotécnica", "/linhas/iluminacao-led/"],
+  ["consultoria-luminotecnica", "/linhas/iluminacao-led/"],
+  ["ferramentas", "/linhas/ferramentas/"],
+  ["recursos", "/guias/"],
+  ["blog", "/guias/"],
+  ["sobre", "/"],
+  ["contato", "/#lojas"],
+  ["linhas", "/#linhas"],
+];
+for (const [de, para] of ANTIGAS) {
+  const dir = path.join(OUT, de.normalize("NFC"));
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, "index.html"), `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Casa Forte – página mudou de endereço</title><meta name="robots" content="noindex, follow"><link rel="canonical" href="${SITE}${para}"><meta http-equiv="refresh" content="0; url=${para}"><script>location.replace(${JSON.stringify(para)})</script></head><body><p>Esta página mudou. <a href="${para}">Continuar para a Casa Forte</a>.</p></body></html>\n`);
 }
 
 // sitemap, robots, llms.txt, CNAME
