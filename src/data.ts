@@ -59,7 +59,7 @@ export const LOJAS: Loja[] = [
     apelido: "Loja 2 · Rodovia do Papel",
     foco: "Material elétrico industrial, WEG e ferramentas industriais, na rodovia",
     resumo:
-      "Loja de rodovia da Casa Forte, focada em material elétrico industrial e ferramentas industriais. Linha WEG de comando e proteção (contatores, disjuntores-motor, relés e chaves de partida), além de Siemens, Schneider Electric e Steck, cabos 0,6/1 kV e de controle, eletrocalhas e eletrodutos metálicos. Ferramentas elétricas e manuais profissionais das grandes marcas: Bosch, Makita, DeWalt, Stanley, Worker, Irwin, Gedore e Vonder. Também tem a linha elétrica geral. Fica na Rodovia do Papel (PR-160), com acesso fácil para empresas, indústrias, prestadores de serviço e quem está de passagem, e abre às 7h.",
+      "Loja de rodovia da Casa Forte, focada em material elétrico industrial e ferramentas industriais. Linha WEG de comando e proteção (contatores, disjuntores-motor, relés e chaves de partida) e motores e inversores WEG sob encomenda, além de Siemens, Schneider Electric e Steck, cabos 0,6/1 kV e de controle, eletrocalhas e eletrodutos metálicos. Ferramentas elétricas e manuais profissionais das grandes marcas: Bosch, Makita, DeWalt, Stanley, Worker, Irwin, Gedore e Vonder. Também tem a linha elétrica geral. Fica na Rodovia do Papel (PR-160), com acesso fácil para empresas, indústrias, prestadores de serviço e quem está de passagem, e abre às 7h.",
     rua: "Rodovia do Papel, 445",
     bairro: "Área 2",
     cep: "84269-090",
@@ -73,7 +73,7 @@ export const LOJAS: Loja[] = [
       { dias: "Segunda a sexta", abre: "07:00", fecha: "18:00", schemaDias: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] },
       { dias: "Sábado", abre: "07:00", fecha: "13:00", schemaDias: ["Saturday"] },
     ],
-    destaques: ["Material elétrico industrial", "Linha WEG", "Ferramentas industriais", "Bosch · Makita · DeWalt · Stanley", "Worker · Irwin · Gedore · Vonder", "Siemens · Schneider · Steck", "Cabos 0,6/1 kV e de controle", "Comando e proteção de motores", "Eletrocalhas e eletrodutos metálicos", "Atendimento a empresas e indústrias", "Loja de rodovia: acesso pela Rodovia do Papel", "Abre às 7h"],
+    destaques: ["Material elétrico industrial", "Linha WEG", "Motores e inversores WEG sob encomenda", "Ferramentas industriais", "Bosch · Makita · DeWalt · Stanley", "Worker · Irwin · Gedore · Vonder", "Siemens · Schneider · Steck", "Cabos 0,6/1 kV e de controle", "Comando e proteção de motores", "Eletrocalhas e eletrodutos metálicos", "Atendimento a empresas e indústrias", "Loja de rodovia: acesso pela Rodovia do Papel", "Abre às 7h"],
   },
 ];
 
