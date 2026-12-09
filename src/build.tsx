@@ -1077,7 +1077,7 @@ for (const l of LOJAS) {
   const c = { depth: 1 };
   write(
     l.slug,
-    <Page c={c} title={l.id === "1" ? "Casa Forte Loja 1 – Material Elétrico em Telêmaco Borba | Floriano Peixoto" : "Casa Forte Loja 2 – Elétrica Industrial em Telêmaco Borba | Rodovia do Papel"} desc={`${l.nome}: ${l.foco.toLowerCase()}. ${l.rua}, ${l.bairro}, Telêmaco Borba – PR. Tel. ${l.tel}.`} canon={`/${l.slug}/`} schema={[orgSchema, lojaSchema(l), crumbs([["Início", "/"], [`Loja ${l.id}`, `/${l.slug}/`]])]} body={l.id === "2" ? "tema-l2" : undefined}>
+    <Page c={c} title={l.id === "1" ? "Casa Forte Loja 1 – Material Elétrico em Telêmaco Borba | Floriano Peixoto" : "Casa Forte Loja 2 – Material Elétrico Industrial, WEG e Ferramentas | Rodovia do Papel, Telêmaco Borba"} desc={`${l.nome}: ${l.foco.toLowerCase()}. ${l.rua}, ${l.bairro}, Telêmaco Borba – PR. Tel. ${l.tel}.`} canon={`/${l.slug}/`} schema={[orgSchema, lojaSchema(l), crumbs([["Início", "/"], [`Loja ${l.id}`, `/${l.slug}/`]])]} body={l.id === "2" ? "tema-l2" : undefined}>
       <PaginaLoja l={l} c={c} />
     </Page>,
     1
