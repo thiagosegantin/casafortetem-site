@@ -55,7 +55,7 @@ export const LINHAS: Linha[] = [
     ],
     chaves: ["material eletrico", "loja de material eletrico", "eletrica", "materiais eletricos", "eletricista", "campos gerais", "telemaco borba"],
     faq: [
-      { q: "Onde comprar material elétrico em Telêmaco Borba?", a: "Na Casa Forte, que tem duas lojas com linha completa: a Loja 1, na Av. Marechal Floriano Peixoto, 279 (Alto das Oliveiras), especialista em elétrica predial, e a Loja 2, na Rodovia do Papel, 445 (Área 2), com identidade industrial e forte em ferramentas." },
+      { q: "Onde comprar material elétrico em Telêmaco Borba?", a: "Na Casa Forte, que tem duas lojas com linha completa: a Loja 1, na Av. Marechal Floriano Peixoto, 279 (Socomim), especialista em elétrica predial, e a Loja 2, na Rodovia do Papel, 445 (Área 2), com identidade industrial e forte em ferramentas." },
       { q: "Qual loja da Casa Forte devo procurar?", a: "As duas lojas têm de tudo. A Loja 1 é a especialista em elétrica predial (obra, reforma, casa e comércio). A Loja 2 tem identidade industrial, ferramentas elétricas e manuais das grandes marcas e fica num ponto estratégico na Rodovia do Papel. Elas ficam a cerca de 500 m uma da outra." },
       { q: "A Casa Forte atende clientes de outras cidades dos Campos Gerais?", a: "As lojas ficam em Telêmaco Borba e recebem clientes de toda a região. Para combinar um pedido, chame no WhatsApp da loja: Loja 1 (42) 3273-4880 ou Loja 2 (42) 3695-0013." },
       { q: "Vocês vendem para eletricistas e empresas?", a: "Sim. A Casa Forte atende eletricistas, construtoras, marceneiros, comércios e indústrias, além do cliente que está fazendo a própria reforma." },

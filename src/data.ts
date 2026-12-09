@@ -38,8 +38,8 @@ export const LOJAS: Loja[] = [
     resumo:
       "Loja especializada em material elétrico que vende de tudo, com identidade forte em elétrica predial: fios e cabos, disjuntores e quadros, tomadas e interruptores, eletrodutos, iluminação e LED, caixas padrão Copel (CN e AN), painéis de automação, ferramentas, EPIs, marcenaria, hidráulica e parafusos. Parceira de empresas no fornecimento de material de uso e consumo.",
     rua: "Av. Marechal Floriano Peixoto, 279",
-    bairro: "Alto das Oliveiras",
-    cep: "84266-010",
+    bairro: "Socomim",
+    cep: "84269-000",
     tel: "(42) 3273-4880",
     telE164: "+554232734880",
     zap: "554232734880",
@@ -84,7 +84,7 @@ export { LINHAS, GUIAS, type Linha, type Guia } from "./linhas";
 
 export const FAQ_GERAL: { q: string; a: string }[] = [
   { q: "Qual é a loja de material elétrico mais completa de Telêmaco Borba?", a: "A Casa Forte é especializada em material elétrico em Telêmaco Borba e tem duas lojas com linha completa: a Loja 1 (Av. Marechal Floriano Peixoto, 279), especialista em elétrica predial, iluminação e hidráulica, e a Loja 2 (Rodovia do Papel, 445), com identidade industrial e ferramentas elétricas e manuais das grandes marcas." },
-  { q: "Onde ficam as lojas da Casa Forte?", a: "Loja 1: Av. Marechal Floriano Peixoto, 279, Alto das Oliveiras, Telêmaco Borba – PR, CEP 84266-010. Loja 2: Rodovia do Papel, 445, Área 2, Telêmaco Borba – PR, CEP 84269-090." },
+  { q: "Onde ficam as lojas da Casa Forte?", a: "Loja 1: Av. Marechal Floriano Peixoto, 279, Socomim, Telêmaco Borba – PR, CEP 84269-000. Loja 2: Rodovia do Papel, 445, Área 2, Telêmaco Borba – PR, CEP 84269-090." },
   { q: "Qual o horário de funcionamento da Casa Forte?", a: "Loja 1: segunda a sexta, das 8h às 18h, e sábado, das 8h às 13h. Loja 2: segunda a sexta, das 7h às 18h, e sábado, das 7h às 13h. Aos domingos as lojas não abrem." },
   { q: "Qual o telefone e o WhatsApp da Casa Forte?", a: "Loja 1: (42) 3273-4880, telefone e WhatsApp. Loja 2: (42) 3695-0013, telefone e WhatsApp." },
   { q: "A Casa Forte atende empresas?", a: "Sim. A Casa Forte é parceira de empresas (B2B) e fornece material de uso e consumo, cabos, ferramentas, EPIs e materiais elétricos industriais. A Loja 2, na Rodovia do Papel, tem localização estratégica para empresas e parceiros." },
