@@ -59,7 +59,7 @@ export const LOJAS: Loja[] = [
     apelido: "Loja 2 · Rodovia do Papel",
     foco: "Material elétrico industrial, WEG e ferramentas industriais, na rodovia",
     resumo:
-      "Loja de rodovia da Casa Forte, focada em material elétrico industrial e ferramentas industriais. Linha WEG (motores, inversores, contatores, disjuntores-motor e comando), além de Siemens, Schneider Electric e Steck, cabos 0,6/1 kV e de controle, eletrocalhas e eletrodutos metálicos. Ferramentas elétricas e manuais profissionais das grandes marcas: Bosch, Makita, DeWalt, Stanley, Worker, Irwin, Gedore e Vonder. Também tem a linha elétrica geral. Fica na Rodovia do Papel (PR-160), com acesso fácil para empresas, indústrias, prestadores de serviço e quem está de passagem, e abre às 7h.",
+      "Loja de rodovia da Casa Forte, focada em material elétrico industrial e ferramentas industriais. Linha WEG de comando e proteção (contatores, disjuntores-motor, relés e chaves de partida), além de Siemens, Schneider Electric e Steck, cabos 0,6/1 kV e de controle, eletrocalhas e eletrodutos metálicos. Ferramentas elétricas e manuais profissionais das grandes marcas: Bosch, Makita, DeWalt, Stanley, Worker, Irwin, Gedore e Vonder. Também tem a linha elétrica geral. Fica na Rodovia do Papel (PR-160), com acesso fácil para empresas, indústrias, prestadores de serviço e quem está de passagem, e abre às 7h.",
     rua: "Rodovia do Papel, 445",
     bairro: "Área 2",
     cep: "84269-090",
