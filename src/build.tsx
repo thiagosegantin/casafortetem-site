@@ -2,7 +2,7 @@ import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import fs from "node:fs";
 import path from "node:path";
-import { SITE, EMAIL, CNPJ, DESDE, CIDADE, UF, LOJAS, LINHAS, GUIAS, FAQ_GERAL, MARCAS, MARCAS_FACHADA, mapsUrl, avaliacoesUrl, avaliacoesTxt, type Loja, type Linha, type Guia } from "./data";
+import { SITE, EMAIL, CNPJ, RAZAO, FANTASIA, DESDE, CIDADE, UF, LOJAS, LINHAS, GUIAS, FAQ_GERAL, MARCAS, MARCAS_FACHADA, mapsUrl, avaliacoesUrl, avaliacoesTxt, type Loja, type Linha, type Guia } from "./data";
 import type { Secao } from "./linhas";
 import { Icon } from "./icons";
 
@@ -60,6 +60,8 @@ const orgSchema = {
   "@type": "Organization",
   "@id": `${SITE}/#org`,
   name: "Casa Forte",
+  legalName: RAZAO,
+  alternateName: [FANTASIA, "Casa Forte Materiais Elétricos", "Casa Forte Telêmaco Borba"],
   slogan: "Na Casa Forte Tem",
   url: `${SITE}/`,
   logo: `${SITE}/apple-touch-icon.png`,
@@ -69,7 +71,7 @@ const orgSchema = {
   description: "Casa Forte: loja especializada em material elétrico em Telêmaco Borba – PR, com duas lojas. Loja 1: elétrica predial, cabos, iluminação e LED, padrão Copel, painéis de automação, ferramentas, EPIs, marcenaria, hidráulica e miudezas. Loja 2: material elétrico industrial, ferramentas industriais e soluções para a indústria. Parceira B2B de empresas.",
   contactPoint: LOJAS.map((l) => ({ "@type": "ContactPoint", telephone: l.telE164, contactType: "sales", name: `${l.nome} (telefone e WhatsApp)`, availableLanguage: "Portuguese", areaServed: "BR" })),
   areaServed: ["Telêmaco Borba", "Imbaú", "Reserva", "Ortigueira", "Tibagi", "Curiúva", "Ventania", "Campos Gerais"].map((n) => ({ "@type": "Place", name: n })),
-  knowsAbout: ["Material elétrico", "Fios e cabos elétricos", "Disjuntores, DR e DPS", "Tomadas e interruptores", "Eletrodutos e conduítes", "Iluminação LED", "Padrão Copel", "Painéis de automação", "Material elétrico industrial", "Ferramentas", "EPI", "Hidráulica", "Parafusos e fixação", "Marcenaria"],
+  knowsAbout: ["Material elétrico", "Fios e cabos elétricos", "Disjuntores, DR e DPS", "Tomadas e interruptores", "Eletrodutos e conduítes", "Iluminação LED", "Padrão Copel", "Painéis de automação", "Material elétrico industrial", "Ferramentas", "EPI", "Hidráulica", "Parafusos e fixação", "Marcenaria", "Fornecimento para órgãos públicos (cadastro SICAF)"],
   department: LOJAS.map((l) => ({ "@id": `${SITE}/${l.slug}/#loja` })),
   sameAs: ["https://www.instagram.com/casaforte.tb/", "https://maps.google.com/?cid=2605431346776234760", "https://maps.google.com/?cid=6031565388885559672", "https://marceneiro.casafortetem.com.br/"],
 };
@@ -230,6 +232,7 @@ function Rodape({ c }: { c: Ctx }) {
             </a>
           ))}
           <a href={rel(c, "empresas/")}>Para empresas</a>
+          <a href={rel(c, "orgaos-publicos/")}>Para órgãos públicos (SICAF)</a>
           {GUIAS.map((g) => (
             <a key={g.slug} href={rel(c, `guias/${g.slug}/`)}>
               {g.curto}
@@ -238,7 +241,7 @@ function Rodape({ c }: { c: Ctx }) {
           <a href="https://marceneiro.casafortetem.com.br/">Catálogo do Marceneiro</a>
         </nav>
         <p className="rod-fim">
-          Casa Forte · CNPJ {CNPJ} · <a href={`mailto:${EMAIL}`}>{EMAIL}</a> · WhatsApp {LOJAS.map((l, i) => (
+          Casa Forte · {RAZAO} · CNPJ {CNPJ} · <a href={rel(c, "orgaos-publicos/")}>Fornecedor cadastrado no SICAF</a> · <a href={`mailto:${EMAIL}`}>{EMAIL}</a> · WhatsApp {LOJAS.map((l, i) => (
             <React.Fragment key={l.id}>
               {i > 0 && " · "}
               <a href={zapL(l, "Olá! Vim pelo site da Casa Forte.")}>
@@ -900,6 +903,9 @@ function PaginaEmpresas({ c }: { c: Ctx }) {
             <p className="lead" data-in>
               A Casa Forte é parceira de empresas de Telêmaco Borba e região. Fornecemos o material de uso e consumo do dia a dia, cabos elétricos de todos os tipos, ferramentas, EPIs e a linha elétrica industrial.
             </p>
+            <p data-in>
+              Atende órgão público? A Casa Forte é fornecedora cadastrada no SICAF. <a href={rel(c, "orgaos-publicos/")}>Veja os dados para compras públicas</a>.
+            </p>
             <p data-in>A Loja 2, na Rodovia do Papel, foi pensada para quem é da indústria: localização estratégica, linha industrial e ferramentas industriais. A Loja 1 completa com elétrica predial, iluminação, hidráulica, padrão Copel e miudezas.</p>
             <h2 data-in>O que a sua empresa encontra</h2>
             <ul className="itens">
@@ -918,6 +924,89 @@ function PaginaEmpresas({ c }: { c: Ctx }) {
           <aside className="cont-lojas">
             <LojaCard l={lojaById("2")} c={c} />
             <LojaCard l={lojaById("1")} c={c} />
+          </aside>
+        </div>
+      </section>
+    </>
+  );
+}
+
+function PaginaOrgaos({ c }: { c: Ctx }) {
+  const faq = [
+    { q: "A Casa Forte é cadastrada no SICAF?", a: `Sim. A Casa Forte (${RAZAO}, CNPJ ${CNPJ}) é fornecedora credenciada no SICAF, o Sistema de Cadastramento Unificado de Fornecedores do governo, com os níveis de habilitação jurídica e regularidade fiscal federal, estadual e municipal cadastrados.` },
+    { q: "A prefeitura pode comprar da Casa Forte sem licitação?", a: "Para compras de menor valor, sim, dentro do limite da dispensa de licitação da Lei 14.133/2021. Nesses casos a Casa Forte participa da dispensa eletrônica no Compras.gov.br. Para valores maiores, participa dos pregões eletrônicos." },
+    { q: "A Casa Forte é microempresa?", a: "Sim. A Casa Forte é microempresa (ME) e pode usar os benefícios da Lei Complementar 123/2006 nas compras públicas, como itens exclusivos para ME e EPP e a prioridade para empresa local ou regional, quando o edital prevê." },
+    { q: "Escolas estaduais, PM e Bombeiros podem comprar na Casa Forte?", a: "Sim. Unidades que compram com recursos próprios, como o Fundo Rotativo das escolas estaduais do Paraná e das unidades de segurança pública, podem pedir orçamento e comprar direto nas lojas, com nota fiscal em nome da unidade." },
+    { q: "Como pedir um orçamento para pesquisa de preços?", a: `Envie a lista de itens pelo WhatsApp de qualquer uma das lojas ou pelo e-mail ${EMAIL}. A Casa Forte devolve o orçamento com razão social, CNPJ, preço por item e validade da proposta.` },
+  ];
+  return (
+    <>
+      <section className="topo topo-escuro">
+        <div className="wrap topo-in">
+          <nav className="migalha" aria-label="Você está em">
+            <a href={rel(c, "")}>Início</a> / <span>Órgãos públicos</span>
+          </nav>
+          <p className="kicker claro" data-rise>
+            Compras públicas · SICAF · Microempresa
+          </p>
+          <h1 data-rise>Casa Forte para órgãos públicos: fornecedor de material elétrico cadastrado no SICAF em Telêmaco Borba</h1>
+        </div>
+      </section>
+      <section className="conteudo">
+        <div className="wrap cont-grid">
+          <div className="cont-txt">
+            <p className="lead" data-in>
+              A Casa Forte vende para prefeituras, câmaras, escolas, forças de segurança e demais órgãos públicos de Telêmaco Borba e região. Somos fornecedor cadastrado no SICAF e participamos de dispensas eletrônicas e pregões pelo Compras.gov.br.
+            </p>
+            <h2 data-in>Dados do fornecedor</h2>
+            <ul className="itens">
+              {[
+                `Nome fantasia: ${FANTASIA}`,
+                `Razão social: ${RAZAO}`,
+                `CNPJ: ${CNPJ}`,
+                "Porte: Microempresa (ME), com benefícios da LC 123/2006",
+                "SICAF: fornecedor credenciado, com habilitação jurídica e regularidade fiscal federal, estadual e municipal",
+                "Sede: Av. Marechal Floriano Peixoto, 279, Socomim, Telêmaco Borba – PR",
+                "Nota fiscal eletrônica em todas as vendas",
+              ].map((it, i) => (
+                <li key={it} data-in style={{ ["--d" as any]: i }}>
+                  {it}
+                </li>
+              ))}
+            </ul>
+            <h2 data-in>O que fornecemos</h2>
+            <ul className="itens">
+              {["Material elétrico: fios e cabos, disjuntores, DR e DPS, quadros, tomadas, eletrodutos", "Iluminação pública e predial, lâmpadas e refletores LED", "Material elétrico industrial e linha WEG (motores sob encomenda)", "Hidráulica: tubos, conexões, registros e válvulas", "Ferramentas manuais e elétricas", "EPIs", "Parafusos, fixação e tintas"].map((it, i) => (
+                <li key={it} data-in style={{ ["--d" as any]: i }}>
+                  {it}
+                </li>
+              ))}
+            </ul>
+            <h2 data-in>Como comprar da Casa Forte</h2>
+            <p data-in>
+              <strong>Dispensa eletrônica e pregão:</strong> a Casa Forte está cadastrada no SICAF nas linhas de material elétrico, iluminação, hidráulica, ferramentas e EPI, e recebe os avisos de contratação do Compras.gov.br. Para compras de menor valor, a dispensa eletrônica é o caminho mais rápido.
+            </p>
+            <p data-in>
+              <strong>Pesquisa de preços:</strong> mandamos orçamento formal, com razão social, CNPJ, preço por item e validade, para compor a estimativa do processo.
+            </p>
+            <p data-in>
+              <strong>Compras diretas das unidades:</strong> escolas estaduais (Fundo Rotativo), Polícia Militar, Corpo de Bombeiros, Polícia Civil e outras unidades com recursos próprios podem pedir orçamento e comprar direto no balcão, com nota fiscal.
+            </p>
+            <p data-in>
+              <strong>Duas lojas, um atendimento:</strong> o pedido pode ser feito na Loja 1 (Av. Floriano Peixoto) ou na Loja 2 (Rodovia do Papel). Entregamos em Telêmaco Borba e combinamos a entrega na região.
+            </p>
+            <div className="lc-btns">
+              <ZapBtns ids={["1", "2"]} msg="Olá! Sou de um órgão público e gostaria de um orçamento." />
+            </div>
+            <p data-in>
+              E-mail para orçamentos: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+            </p>
+            <h2 data-in>Perguntas frequentes</h2>
+            <Faq itens={faq} />
+          </div>
+          <aside className="cont-lojas">
+            <LojaCard l={lojaById("1")} c={c} />
+            <LojaCard l={lojaById("2")} c={c} />
           </aside>
         </div>
       </section>
@@ -1103,7 +1192,9 @@ for (const x of LINHAS) {
 {
   const c = { depth: 1 };
   write("empresas", <Page c={c} title="Fornecedor de material elétrico para empresas em Telêmaco Borba | Casa Forte" desc="Casa Forte, parceira B2B em Telêmaco Borba – PR: material de uso e consumo, cabos, ferramentas, EPIs e elétrica industrial para empresas. Loja 2 na Rodovia do Papel." canon="/empresas/" schema={[orgSchema, ...LOJAS.map(lojaSchema), crumbs([["Início", "/"], ["Empresas", "/empresas/"]])]}><PaginaEmpresas c={c} /></Page>, 1);
+  write("orgaos-publicos", <Page c={c} title="Casa Forte para Órgãos Públicos – Fornecedor SICAF de Material Elétrico em Telêmaco Borba" desc={`Casa Forte (${RAZAO}, CNPJ ${CNPJ}), microempresa cadastrada no SICAF: material elétrico, iluminação, hidráulica, ferramentas e EPI para prefeituras, escolas e órgãos públicos de Telêmaco Borba – PR.`} canon="/orgaos-publicos/" schema={[orgSchema, ...LOJAS.map(lojaSchema), crumbs([["Início", "/"], ["Órgãos públicos", "/orgaos-publicos/"]]), faqSchema([{ q: "A Casa Forte é cadastrada no SICAF?", a: `Sim. A Casa Forte (${RAZAO}, CNPJ ${CNPJ}) é fornecedora credenciada no SICAF e participa de dispensas eletrônicas e pregões pelo Compras.gov.br.` }, { q: "A Casa Forte é microempresa?", a: "Sim, é microempresa (ME), com os benefícios da LC 123/2006 nas compras públicas." }])]}><PaginaOrgaos c={c} /></Page>, 1);
   urls.push("/empresas/");
+  urls.push("/orgaos-publicos/");
   write("perguntas-frequentes", <Page c={c} title="Perguntas frequentes – Casa Forte, Telêmaco Borba" desc="Endereços, horários, telefones e o que tem em cada loja da Casa Forte em Telêmaco Borba – PR." canon="/perguntas-frequentes/" schema={[orgSchema, crumbs([["Início", "/"], ["Perguntas frequentes", "/perguntas-frequentes/"]]), faqSchema([...FAQ_GERAL, ...LINHAS.flatMap((l) => l.faq)])]}><PaginaFaq c={c} /></Page>, 1);
   urls.push("/perguntas-frequentes/");
 }
@@ -1162,7 +1253,7 @@ fs.writeFileSync(path.join(OUT, "CNAME"), "casafortetem.com.br\n");
 fs.writeFileSync(path.join(OUT, ".nojekyll"), "");
 const llms = `# Casa Forte – Material elétrico em Telêmaco Borba – PR
 
-> Casa Forte é uma loja especializada em material elétrico em Telêmaco Borba, Paraná, Brasil, com duas lojas. Slogan: "Na Casa Forte Tem". Desde ${DESDE}. CNPJ ${CNPJ}.
+> Casa Forte é uma loja especializada em material elétrico em Telêmaco Borba, Paraná, Brasil, com duas lojas. Slogan: "Na Casa Forte Tem". Desde ${DESDE}. Razão social ${RAZAO}, CNPJ ${CNPJ}, microempresa. Fornecedor cadastrado no SICAF (vende para órgãos públicos).
 
 ## Lojas
 ${LOJAS.map((l) => `- ${l.nome} (${l.apelido}): ${l.rua}, ${l.bairro}, ${CIDADE} – ${UF}, CEP ${l.cep}. Telefone ${l.tel}. Horário: ${horasTxt(l)}. Avaliações: ${avaliacoesTxt(l)}. Foco: ${l.foco}. ${l.resumo} Página: ${SITE}/${l.slug}/`).join("\n")}
@@ -1173,6 +1264,7 @@ ${LOJAS.map((l) => `- WhatsApp e telefone da ${l.nome}: ${l.tel} (https://wa.me/
 
 ## Linhas de produtos
 ${LINHAS.map((x) => `### [${x.curto}](${SITE}/linhas/${x.slug}/)\n${x.desc} Onde: ${x.lojas.map((id) => lojaById(id).nome).join(" e ")}.\n${x.secoes.map((s) => `- ${s.h}${s.itens ? ": " + s.itens.join("; ") : s.p ? ": " + s.p : ""}`).join("\n")}`).join("\n\n")}
+- [Para órgãos públicos (SICAF)](${SITE}/orgaos-publicos/): ${RAZAO} (nome fantasia Casa Forte), CNPJ ${CNPJ}, microempresa credenciada no SICAF; participa de dispensas eletrônicas e pregões no Compras.gov.br, faz orçamentos para pesquisa de preços e atende compras diretas de escolas (Fundo Rotativo), PM e Bombeiros. Pedido em qualquer uma das duas lojas.
 - [Para empresas (B2B)](${SITE}/empresas/): fornecimento de material de uso e consumo, cabos, ferramentas, EPIs e elétrica industrial.
 - [Catálogo do Marceneiro](https://marceneiro.casafortetem.com.br/): 108 produtos com preço para marceneiros, pedido pelo WhatsApp.
 

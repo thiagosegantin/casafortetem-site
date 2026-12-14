@@ -4,6 +4,8 @@
 export const SITE = "https://casafortetem.com.br";
 export const EMAIL = "casafortetb@gmail.com";
 export const CNPJ = "29.525.522/0001-99";
+export const RAZAO = "Thiago Segantin Ltda";
+export const FANTASIA = "Casa Forte – Materiais Elétricos e Hidráulicos";
 export const DESDE = "2018";
 export const CIDADE = "Telêmaco Borba";
 export const UF = "PR";
@@ -53,7 +55,7 @@ export const LOJAS: Loja[] = [
       { dias: "Segunda a sexta", abre: "08:00", fecha: "18:00", schemaDias: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] },
       { dias: "Sábado", abre: "08:00", fecha: "13:00", schemaDias: ["Saturday"] },
     ],
-    destaques: ["Material elétrico predial", "Fios e cabos", "Disjuntores e quadros", "Tomadas e interruptores", "Eletrodutos", "Iluminação e LED", "Padrão Copel CN e AN", "Painéis de automação", "Ferramentas e EPIs", "Marcenaria", "Hidráulica", "Parafusos e fixação"],
+    destaques: ["Material elétrico predial", "Fios e cabos", "Disjuntores e quadros", "Tomadas e interruptores", "Eletrodutos", "Iluminação e LED", "Padrão Copel CN e AN", "Painéis de automação", "Ferramentas e EPIs", "Marcenaria", "Hidráulica", "Parafusos e fixação", "Fornecedor de órgãos públicos (SICAF)"],
   },
   {
     id: "2",
@@ -77,7 +79,7 @@ export const LOJAS: Loja[] = [
       { dias: "Segunda a sexta", abre: "07:00", fecha: "18:00", schemaDias: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"] },
       { dias: "Sábado", abre: "07:00", fecha: "13:00", schemaDias: ["Saturday"] },
     ],
-    destaques: ["Material elétrico industrial", "Linha WEG", "Motores e inversores WEG sob encomenda", "Ferramentas industriais", "Bosch · Makita · DeWalt · Stanley", "Worker · Irwin · Gedore · Vonder", "Siemens · Schneider · Steck", "Cabos 0,6/1 kV e de controle", "Comando e proteção de motores", "Eletrocalhas e eletrodutos metálicos", "Atendimento a empresas e indústrias", "Loja de rodovia: acesso pela Rodovia do Papel", "Abre às 7h"],
+    destaques: ["Material elétrico industrial", "Linha WEG", "Motores e inversores WEG sob encomenda", "Ferramentas industriais", "Bosch · Makita · DeWalt · Stanley", "Worker · Irwin · Gedore · Vonder", "Siemens · Schneider · Steck", "Cabos 0,6/1 kV e de controle", "Comando e proteção de motores", "Eletrocalhas e eletrodutos metálicos", "Atendimento a empresas e indústrias", "Loja de rodovia: acesso pela Rodovia do Papel", "Abre às 7h", "Fornecedor de órgãos públicos (SICAF)"],
   },
 ];
 
@@ -101,6 +103,7 @@ export const FAQ_GERAL: { q: string; a: string }[] = [
   { q: "A Casa Forte tem disjuntores, tomadas, eletrodutos e iluminação?", a: "Sim. A Casa Forte trabalha com tudo de elétrica: disjuntores, DR, DPS, quadros, tomadas, interruptores, eletrodutos de PVC, metálicos e de alumínio, conduítes corrugados, lâmpadas LED, refletores, fotocélulas e luminárias." },
   { q: "A Casa Forte atende clientes de outras cidades dos Campos Gerais?", a: "As lojas ficam em Telêmaco Borba e recebem clientes de cidades vizinhas como Imbaú, Reserva, Ortigueira, Tibagi, Curiúva e Ventania. Para combinar um pedido, chame no WhatsApp da loja: Loja 1 (42) 3273-4880 ou Loja 2 (42) 3695-0013." },
   { q: "A Casa Forte é bem avaliada no Google?", a: "Sim. Em dezembro de 2026, a Casa Forte Loja 1 (Av. Marechal Floriano Peixoto, 279) tinha nota 5,0 de 5 no Google, com 264 avaliações, e a Casa Forte Loja 2 (Rodovia do Papel, 445) tinha nota 5,0 de 5, com 206 avaliações. Os clientes destacam o atendimento, a variedade de produtos e o preço." },
+  { q: "A Casa Forte vende para prefeituras e órgãos públicos?", a: "Sim. A Casa Forte (razão social Thiago Segantin Ltda, CNPJ 29.525.522/0001-99, microempresa) é fornecedora cadastrada no SICAF, o cadastro de fornecedores do governo, e participa de dispensas eletrônicas e pregões pelo Compras.gov.br. Também faz orçamentos para pesquisa de preços e atende compras de escolas e unidades públicas com nota fiscal. Os pedidos podem ser feitos em qualquer uma das duas lojas." },
   { q: "Tem caixa padrão Copel na Casa Forte?", a: "Sim. A Loja 1 tem caixas padrão Copel nos modelos CN e AN." },
 ];
 
