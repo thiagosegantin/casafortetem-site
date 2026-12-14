@@ -147,6 +147,7 @@ function Nav({ c }: { c: Ctx }) {
         <nav aria-label="Principal" className="nav-links">
           <a href={rel(c, "") + "#linhas"}>Linhas</a>
           <a href={rel(c, "empresas/")}>Empresas</a>
+          <a href={rel(c, "orgaos-publicos/")}>Órgãos públicos</a>
           <a href={rel(c, "guias/")}>Guias</a>
           <a href={rel(c, "perguntas-frequentes/")}>Dúvidas</a>
         </nav>
@@ -674,6 +675,9 @@ function Home({ c }: { c: Ctx }) {
             <div className="lc-btns">
               <a className="btn btn-amarelo" href={rel(c, "empresas/")}>
                 Atendimento a empresas
+              </a>
+              <a className="btn btn-line-claro" href={rel(c, "orgaos-publicos/")}>
+                Órgãos públicos (SICAF)
               </a>
               <a className="btn btn-line-claro" href={zapL(lojaById("2"), "Olá! Sou de uma empresa e gostaria de um atendimento da Casa Forte.")} target="_blank" rel="noopener">
                 <Icon n="zap" s={18} /> WhatsApp Loja 2
