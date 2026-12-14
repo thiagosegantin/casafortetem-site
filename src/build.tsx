@@ -941,12 +941,12 @@ function PaginaOrgaos({ c }: { c: Ctx }) {
   ];
   return (
     <>
-      <section className="topo topo-escuro">
+      <section className="topo">
         <div className="wrap topo-in">
           <nav className="migalha" aria-label="Você está em">
             <a href={rel(c, "")}>Início</a> / <span>Órgãos públicos</span>
           </nav>
-          <p className="kicker claro" data-rise>
+          <p className="kicker" data-rise>
             Compras públicas · SICAF · Microempresa
           </p>
           <h1 data-rise>Casa Forte para órgãos públicos: fornecedor de material elétrico cadastrado no SICAF em Telêmaco Borba</h1>
