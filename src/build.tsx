@@ -939,6 +939,7 @@ function PaginaOrgaos({ c }: { c: Ctx }) {
   const faq = [
     { q: "A Casa Forte é cadastrada no SICAF?", a: `Sim. A Casa Forte (${RAZAO}, CNPJ ${CNPJ}) é fornecedora credenciada no SICAF, o Sistema de Cadastramento Unificado de Fornecedores do governo, com os níveis de habilitação jurídica e regularidade fiscal federal, estadual e municipal cadastrados.` },
     { q: "A prefeitura pode comprar da Casa Forte sem licitação?", a: "Para compras de menor valor, sim, dentro do limite da dispensa de licitação da Lei 14.133/2021. Nesses casos a Casa Forte participa da dispensa eletrônica no Compras.gov.br. Para valores maiores, participa dos pregões eletrônicos." },
+    { q: "A Casa Forte está no Contrata+Brasil?", a: `Sim. A ${RAZAO} (Casa Forte) está inscrita no Contrata+Brasil, a plataforma do governo federal que conecta órgãos públicos, prefeituras e escolas do PDDE a fornecedores locais.` },
     { q: "A Casa Forte é microempresa?", a: "Sim. A Casa Forte é microempresa (ME) e pode usar os benefícios da Lei Complementar 123/2006 nas compras públicas, como itens exclusivos para ME e EPP e a prioridade para empresa local ou regional, quando o edital prevê." },
     { q: "Escolas estaduais, PM e Bombeiros podem comprar na Casa Forte?", a: "Sim. Unidades que compram com recursos próprios, como o Fundo Rotativo das escolas estaduais do Paraná e das unidades de segurança pública, podem pedir orçamento e comprar direto nas lojas, com nota fiscal em nome da unidade." },
     { q: "Como pedir um orçamento para pesquisa de preços?", a: `Envie a lista de itens pelo WhatsApp de qualquer uma das lojas ou pelo e-mail ${EMAIL}. A Casa Forte devolve o orçamento com razão social, CNPJ, preço por item e validade da proposta.` },
@@ -960,7 +961,7 @@ function PaginaOrgaos({ c }: { c: Ctx }) {
         <div className="wrap cont-grid">
           <div className="cont-txt">
             <p className="lead" data-in>
-              A Casa Forte vende para prefeituras, câmaras, escolas, forças de segurança e demais órgãos públicos de Telêmaco Borba e região. Somos fornecedor cadastrado no SICAF e participamos de dispensas eletrônicas e pregões pelo Compras.gov.br.
+              A Casa Forte vende para prefeituras, câmaras, escolas, forças de segurança e demais órgãos públicos de Telêmaco Borba e região. Somos fornecedor cadastrado no SICAF, inscrito no Contrata+Brasil, e participamos de dispensas eletrônicas e pregões pelo Compras.gov.br.
             </p>
             <h2 data-in>Dados do fornecedor</h2>
             <ul className="itens">
@@ -970,6 +971,7 @@ function PaginaOrgaos({ c }: { c: Ctx }) {
                 `CNPJ: ${CNPJ}`,
                 "Porte: Microempresa (ME), com benefícios da LC 123/2006",
                 "SICAF: fornecedor credenciado, com habilitação jurídica e regularidade fiscal federal, estadual e municipal",
+                "Contrata+Brasil: empresa inscrita na plataforma de compras públicas do governo federal",
                 "Sede: Av. Marechal Floriano Peixoto, 279, Socomim, Telêmaco Borba – PR",
                 "Nota fiscal eletrônica em todas as vendas",
               ].map((it, i) => (
@@ -980,7 +982,7 @@ function PaginaOrgaos({ c }: { c: Ctx }) {
             </ul>
             <h2 data-in>O que fornecemos</h2>
             <ul className="itens">
-              {["Material elétrico: fios e cabos, disjuntores, DR e DPS, quadros, tomadas, eletrodutos", "Iluminação pública e predial, lâmpadas e refletores LED", "Material elétrico industrial e linha WEG (motores sob encomenda)", "Hidráulica: tubos, conexões, registros e válvulas", "Ferramentas manuais e elétricas", "EPIs", "Parafusos, fixação e tintas"].map((it, i) => (
+              {["Material elétrico: fios e cabos, disjuntores, DR e DPS, quadros, tomadas, eletrodutos", "Iluminação pública e predial, lâmpadas e refletores LED", "Material elétrico industrial e linha WEG (motores sob encomenda)", "Hidráulica: tubos, conexões, registros e válvulas", "Ferramentas manuais e elétricas", "EPIs: luvas, óculos, capacetes, calçados e vestuário de proteção", "Parafusos, fixação e tintas"].map((it, i) => (
                 <li key={it} data-in style={{ ["--d" as any]: i }}>
                   {it}
                 </li>
@@ -1268,7 +1270,7 @@ ${LOJAS.map((l) => `- WhatsApp e telefone da ${l.nome}: ${l.tel} (https://wa.me/
 
 ## Linhas de produtos
 ${LINHAS.map((x) => `### [${x.curto}](${SITE}/linhas/${x.slug}/)\n${x.desc} Onde: ${x.lojas.map((id) => lojaById(id).nome).join(" e ")}.\n${x.secoes.map((s) => `- ${s.h}${s.itens ? ": " + s.itens.join("; ") : s.p ? ": " + s.p : ""}`).join("\n")}`).join("\n\n")}
-- [Para órgãos públicos (SICAF)](${SITE}/orgaos-publicos/): ${RAZAO} (nome fantasia Casa Forte), CNPJ ${CNPJ}, microempresa credenciada no SICAF; participa de dispensas eletrônicas e pregões no Compras.gov.br, faz orçamentos para pesquisa de preços e atende compras diretas de escolas (Fundo Rotativo), PM e Bombeiros. Pedido em qualquer uma das duas lojas.
+- [Para órgãos públicos (SICAF)](${SITE}/orgaos-publicos/): ${RAZAO} (nome fantasia Casa Forte), CNPJ ${CNPJ}, microempresa credenciada no SICAF e inscrita no Contrata+Brasil; participa de dispensas eletrônicas e pregões no Compras.gov.br, faz orçamentos para pesquisa de preços e atende compras diretas de escolas (Fundo Rotativo), PM e Bombeiros. Pedido em qualquer uma das duas lojas.
 - [Para empresas (B2B)](${SITE}/empresas/): fornecimento de material de uso e consumo, cabos, ferramentas, EPIs e elétrica industrial.
 - [Catálogo do Marceneiro](https://marceneiro.casafortetem.com.br/): 108 produtos com preço para marceneiros, pedido pelo WhatsApp.
 
